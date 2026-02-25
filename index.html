@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY RESUME</title>
+  <meta name="description" content="Professional resume website for Your Name" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+  <button class="settings-toggle" type="button" aria-expanded="false" aria-controls="resumeSettings">
+    <span class="settings-text">Settings</span>
+    <span class="settings-icon" aria-hidden="true">&#9881;</span>
+  </button>
+  <div class="settings-backdrop" data-close-settings hidden></div>
+
+  <div class="layout">
+    <aside id="resumeSettings" class="editor card" aria-label="Resume editor" aria-hidden="true">
+      <div class="editor-head">
+      <h2>Edit Your Details</h2>
+      <button class="settings-close" type="button" data-close-settings aria-label="Close settings">x</button>
+      </div>
+      <p class="editor-note">Changes update the resume live in your browser.</p>
+      <form class="editor-form">
+        <label>
+          Full name
+          <input type="text" data-bind="name" placeholder="Your Name" />
+        </label>
+        <label>
+          Profile image URL
+          <input type="url" data-bind="profileImage" placeholder="https://example.com/photo.jpg" />
+        </label>
+        <label>
+          Upload profile photo
+          <input type="file" id="profileImageFile" accept="image/*" />
+        </label>
+        <label>
+          Role / Title
+          <input type="text" data-bind="role" placeholder="Frontend Developer | UI Engineer" />
+        </label>
+        <label>
+          Summary
+          <textarea data-bind="summary" rows="3" placeholder="Results-driven developer..."></textarea>
+        </label>
+        <label>
+          Email
+          <input type="email" data-bind="email" placeholder="youremail@example.com" />
+        </label>
+        <label>
+          Phone
+          <input type="tel" data-bind="phone" placeholder="+1 (000) 000-0000" />
+        </label>
+        <label>
+          LinkedIn
+          <input type="text" data-bind="linkedin" placeholder="linkedin.com/in/yourname" />
+        </label>
+        <label>
+          GitHub
+          <input type="text" data-bind="github" placeholder="github.com/yourname" />
+        </label>
+        <label>
+          Location
+          <input type="text" data-bind="location" placeholder="City, State" />
+        </label>
+        <label>
+          Date of Birth
+          <input type="date" data-bind="dob" />
+        </label>
+        <label>
+          Education Degree
+          <input type="text" data-bind="educationDegree" placeholder="B.S. in Computer Science" />
+        </label>
+        <label>
+          Education Years
+          <input type="text" data-bind="educationYears" placeholder="2017 - 2021" />
+        </label>
+        <label>
+          Education School
+          <input type="text" data-bind="educationSchool" placeholder="University Name" />
+        </label>
+        <label>
+          Skills (comma separated)
+          <textarea data-bind="skills" rows="4" placeholder="HTML5, CSS3, JavaScript, React"></textarea>
+        </label>
+        <div class="editor-actions">
+          <button type="button" class="btn-primary" id="saveDetails">Save</button>
+          <button type="button" class="btn-secondary" id="resetDetails">Reset</button>
+        </div>
+        <p class="save-status" id="saveStatus" aria-live="polite"></p>
+      </form>
+    </aside>
+
+    <main class="resume">
+    <header class="hero card fade-up">
+      <div class="hero-top">
+        <div>
+          <div class="brand-row">
+            <img src="logo.svg" alt="Resume logo" class="resume-logo" />
+            <p class="eyebrow">RESUME</p>
+          </div>
+          <h1 data-field="name">Your Name</h1>
+          <p class="role" data-field="role">Frontend Developer | UI Engineer | Problem Solver</p>
+        </div>
+        <div class="profile-pic-wrap">
+          <img
+            class="profile-pic"
+            data-field="profileImage"
+            src="https://placehold.co/200x200/f2e8dc/5c4f43?text=Photo"
+            alt="Profile photo"
+          />
+          <button type="button" class="photo-add-btn" id="photoAddBtn" aria-label="Choose profile photo">+</button>
+        </div>
+      </div>
+      <p class="summary" data-field="summary">
+        Results-driven developer with experience building responsive web applications,
+        improving performance, and collaborating across product teams.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn" id="downloadPdfBtn">Download PDF</button>
+        <button type="button" class="hero-btn hero-btn-secondary" id="copyContactBtn">Copy Contact</button>
+        <button type="button" class="hero-btn hero-btn-secondary" id="shareResumeBtn">Share Resume</button>
+      </div>
+      <p class="hero-status" id="heroStatus" aria-live="polite"></p>
+      <ul class="contact-list" aria-label="Contact Information">
+        <li><a href="mailto:youremail@example.com" data-field="email">youremail@example.com</a></li>
+        <li><a href="tel:+10000000000" data-field="phone">+1 (000) 000-0000</a></li>
+        <li><a href="#" data-field="linkedin">linkedin.com/in/yourname</a></li>
+        <li><a href="#" data-field="github">github.com/yourname</a></li>
+        <li data-field="location">City, State</li>
+        <li><span class="contact-label">DOB:</span> <span data-field="dob">2000-01-01</span></li>
+      </ul>
+    </header>
+
+    <section class="grid">
+      <article class="card fade-up delay-1">
+        <h2>Experience</h2>
+        <div class="item">
+          <div class="item-header">
+            <h3>Senior Frontend Developer</h3>
+            <span>2023 - Present</span>
+          </div>
+          <p class="meta">Company Name, Location</p>
+          <ul>
+            <li>Built and shipped scalable React features used by 100K+ monthly users.</li>
+            <li>Reduced page load times by 35% through code-splitting and bundle optimization.</li>
+            <li>Partnered with design to launch a reusable component system.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <h3>Frontend Developer</h3>
+            <span>2021 - 2023</span>
+          </div>
+          <p class="meta">Previous Company, Location</p>
+          <ul>
+            <li>Developed responsive interfaces with accessibility-first standards.</li>
+            <li>Implemented API integrations and state management for key workflows.</li>
+            <li>Wrote unit tests and improved release reliability.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card fade-up delay-2">
+        <h2>Projects</h2>
+        <div class="item">
+          <div class="item-header">
+            <h3>Project One</h3>
+            <a href="#" class="link">Live</a>
+          </div>
+          <p>Modern web app with authentication, dashboards, and analytics.</p>
+        </div>
+        <div class="item">
+          <div class="item-header">
+            <h3>Project Two</h3>
+            <a href="#" class="link">Repo</a>
+          </div>
+          <p>Developer tool that automates repetitive workflows and reporting.</p>
+        </div>
+      </article>
+
+      <article class="card fade-up delay-3">
+        <h2>Education</h2>
+        <div class="item">
+          <div class="item-header">
+            <h3 data-field="educationDegree">B.S. in Computer Science</h3>
+            <span data-field="educationYears">2017 - 2021</span>
+          </div>
+          <p class="meta" data-field="educationSchool">University Name</p>
+        </div>
+      </article>
+
+      <article class="card fade-up delay-4">
+        <h2>Skills</h2>
+        <ul class="chips" data-field="skills">
+          <li>HTML5</li>
+          <li>CSS3 / Sass</li>
+          <li>JavaScript / TypeScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+          <li>REST APIs</li>
+          <li>Performance Optimization</li>
+          <li>Accessibility (WCAG)</li>
+          <li>Testing (Jest, Cypress)</li>
+          <li>Git / CI-CD</li>
+        </ul>
+      </article>
+    </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
